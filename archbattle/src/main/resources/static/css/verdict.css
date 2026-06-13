@@ -1,0 +1,231 @@
+/* ─────────────────────────────────────────────
+   ARCHBATTLE — Verdict Page Styles
+───────────────────────────────────────────── */
+
+/* ─── Winner Banner ─────────────────────────── */
+.winner-banner {
+    text-align:    center;
+    padding:       48px 24px;
+    margin-bottom: 40px;
+    border-radius: var(--radius-xl);
+    background:    radial-gradient(ellipse 80% 60% at 50% 0%,
+                       rgba(168, 85, 247, 0.12) 0%,
+                       transparent 100%);
+    border:        1px solid rgba(168, 85, 247, 0.2);
+    animation:     fadeIn 0.6s ease;
+}
+
+.winner-crown {
+    font-size:     3rem;
+    margin-bottom: 12px;
+    animation:     pulse 2s infinite;
+}
+
+.winner-label {
+    font-size:      0.78rem;
+    font-weight:    700;
+    color:          var(--axiom-primary);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom:  12px;
+}
+
+.winner-name {
+    font-size:      clamp(3rem, 8vw, 6rem);
+    font-weight:    900;
+    letter-spacing: -0.03em;
+    line-height:    1;
+    margin-bottom:  16px;
+}
+
+.winner-nova { color: var(--nova-primary); }
+.winner-rex  { color: var(--rex-primary); }
+.winner-draw { color: var(--axiom-primary); }
+
+.winner-subtitle {
+    font-size: 1.05rem;
+    color:     var(--text-secondary);
+}
+
+/* ─── Score Grid ────────────────────────────── */
+.score-grid {
+    display:               grid;
+    grid-template-columns: 1fr 1fr;
+    gap:                   24px;
+    margin-bottom:         32px;
+}
+
+.score-card {
+    background:    var(--bg-card);
+    border:        1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding:       28px;
+}
+
+.score-card-nova {
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow:   var(--shadow-nova);
+}
+
+.score-card-rex {
+    border-color: rgba(255, 107, 53, 0.3);
+    box-shadow:   var(--shadow-rex);
+}
+
+.score-card-header {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    margin-bottom:   24px;
+}
+
+.total-score {
+    font-size:   2.2rem;
+    font-weight: 900;
+    font-family: var(--font-mono);
+}
+
+.nova-total { color: var(--nova-primary); }
+.rex-total  { color: var(--rex-primary); }
+
+.score-breakdown {
+    display:        flex;
+    flex-direction: column;
+    gap:            16px;
+}
+
+.score-row {
+    display:     flex;
+    align-items: center;
+    gap:         12px;
+}
+
+.score-category {
+    font-size:  0.82rem;
+    color:      var(--text-muted);
+    width:      90px;
+    flex-shrink: 0;
+    font-weight: 600;
+}
+
+.score-bar-track {
+    flex:          1;
+    height:        8px;
+    background:    var(--border-primary);
+    border-radius: 4px;
+    overflow:      hidden;
+}
+
+.score-bar-fill {
+    height:        100%;
+    border-radius: 4px;
+    transition:    width 1s ease;
+}
+
+.nova-bar {
+    background: linear-gradient(90deg,
+        var(--nova-secondary), var(--nova-primary));
+}
+
+.rex-bar {
+    background: linear-gradient(90deg,
+        var(--rex-secondary), var(--rex-primary));
+}
+
+.score-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size:   1rem;
+    width:       28px;
+    text-align:  right;
+    flex-shrink: 0;
+}
+
+/* ─── Verdict Text Card ─────────────────────── */
+.verdict-text-card {
+    background:    var(--bg-card);
+    border:        1px solid rgba(168, 85, 247, 0.3);
+    border-radius: var(--radius-lg);
+    padding:       32px;
+    margin-bottom: 40px;
+    box-shadow:    var(--shadow-axiom);
+}
+
+.verdict-text {
+    font-size:   0.98rem;
+    line-height: 1.8;
+    color:       var(--text-secondary);
+    white-space: pre-line;
+}
+
+/* ─── Diagrams Section ──────────────────────── */
+.diagrams-section {
+    margin-bottom: 40px;
+}
+
+/* ─── Voting Section ────────────────────────── */
+.voting-section {
+    background:    var(--bg-card);
+    border:        1px solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    padding:       40px;
+    margin-bottom: 32px;
+    text-align:    center;
+}
+
+.vote-buttons {
+    display:         flex;
+    gap:             16px;
+    justify-content: center;
+    flex-wrap:       wrap;
+}
+
+.vote-btn {
+    min-width: 180px;
+    padding:   16px 32px;
+    font-size: 1.05rem;
+}
+
+.vote-stats {
+    display:         flex;
+    justify-content: space-between;
+    font-size:       0.9rem;
+}
+
+.vote-track {
+    width:         100%;
+    height:        6px;
+    border-radius: 3px;
+    background:    var(--border-primary);
+    overflow:      hidden;
+}
+
+.vote-fill-nova {
+    height:        100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg,
+        var(--nova-primary), var(--axiom-primary));
+    transition: width 0.5s ease;
+}
+
+/* ─── Share Section ─────────────────────────── */
+.share-section {
+    margin-bottom: 40px;
+}
+
+/* ─── Winner Glow Animation ─────────────────── */
+.winner-nova-glow {
+    box-shadow: 0 0 60px rgba(0, 212, 255, 0.2);
+    border-color: rgba(0, 212, 255, 0.3) !important;
+}
+
+.winner-rex-glow {
+    box-shadow: 0 0 60px rgba(255, 107, 53, 0.2);
+    border-color: rgba(255, 107, 53, 0.3) !important;
+}
+
+/* ─── Responsive ────────────────────────────── */
+@media (max-width: 768px) {
+    .score-grid  { grid-template-columns: 1fr; }
+    .vote-buttons { flex-direction: column; align-items: center; }
+}

@@ -1,0 +1,671 @@
+/* ─────────────────────────────────────────────
+   ARCHBATTLE — Global Styles
+   Font: Inter (Google Fonts)
+───────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ─── CSS Variables ─────────────────────────── */
+:root {
+    --bg-primary:        #0a0a0f;
+    --bg-secondary:      #111118;
+    --bg-card:           #16161f;
+    --bg-card-hover:     #1c1c28;
+    --bg-input:          #1a1a24;
+
+    --border-primary:    #2a2a3a;
+    --border-glow:       #3a3a5a;
+
+    --nova-primary:      #00d4ff;
+    --nova-secondary:    #0099cc;
+    --nova-glow:         rgba(0, 212, 255, 0.15);
+    --nova-glow-strong:  rgba(0, 212, 255, 0.35);
+
+    --rex-primary:       #ff6b35;
+    --rex-secondary:     #cc4a1a;
+    --rex-glow:          rgba(255, 107, 53, 0.15);
+    --rex-glow-strong:   rgba(255, 107, 53, 0.35);
+
+    --axiom-primary:     #a855f7;
+    --axiom-secondary:   #7c3aed;
+    --axiom-glow:        rgba(168, 85, 247, 0.15);
+
+    --boss-primary:      #ffd700;
+    --boss-secondary:    #b8960c;
+    --boss-glow:         rgba(255, 215, 0, 0.15);
+
+    --text-primary:      #f0f0ff;
+    --text-secondary:    #9090b0;
+    --text-muted:        #5a5a7a;
+
+    --success:           #00ff88;
+    --danger:            #ff4444;
+    --warning:           #ffaa00;
+
+    --font-body:         'Inter', sans-serif;
+    --font-mono:         'JetBrains Mono', monospace;
+
+    --radius-sm:         6px;
+    --radius-md:         12px;
+    --radius-lg:         18px;
+    --radius-xl:         24px;
+
+    --shadow-nova:       0 0 30px rgba(0, 212, 255, 0.2);
+    --shadow-rex:        0 0 30px rgba(255, 107, 53, 0.2);
+    --shadow-axiom:      0 0 30px rgba(168, 85, 247, 0.2);
+    --shadow-card:       0 4px 24px rgba(0, 0, 0, 0.4);
+
+    --transition-fast:   0.15s ease;
+    --transition-mid:    0.3s ease;
+    --transition-slow:   0.5s ease;
+}
+
+/* ─── Reset ─────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:      var(--font-body);
+    background-color: var(--bg-primary);
+    color:            var(--text-primary);
+    line-height:      1.6;
+    min-height:       100vh;
+    overflow-x:       hidden;
+}
+
+/* ─── Typography ────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); }
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+a {
+    color: var(--nova-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--text-primary);
+}
+
+code, pre {
+    font-family: var(--font-mono);
+}
+
+/* ─── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-glow);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ─── Layout Utilities ──────────────────────── */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.container-sm {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.gap-8  { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-24 { gap: 24px; }
+.gap-32 { gap: 32px; }
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* ─── Card Component ────────────────────────── */
+.card {
+    background:    var(--bg-card);
+    border:        1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding:       24px;
+    transition:    border-color var(--transition-mid),
+                   box-shadow var(--transition-mid);
+}
+
+.card:hover {
+    border-color: var(--border-glow);
+    box-shadow:   var(--shadow-card);
+}
+
+.card-nova {
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow:   var(--shadow-nova);
+}
+
+.card-rex {
+    border-color: rgba(255, 107, 53, 0.3);
+    box-shadow:   var(--shadow-rex);
+}
+
+.card-axiom {
+    border-color: rgba(168, 85, 247, 0.3);
+    box-shadow:   var(--shadow-axiom);
+}
+
+/* ─── Button Components ─────────────────────── */
+.btn {
+    display:         inline-flex;
+    align-items:     center;
+    justify-content: center;
+    gap:             8px;
+    padding:         12px 24px;
+    border-radius:   var(--radius-md);
+    font-family:     var(--font-body);
+    font-size:       0.95rem;
+    font-weight:     600;
+    cursor:          pointer;
+    border:          none;
+    transition:      all var(--transition-fast);
+    white-space:     nowrap;
+    letter-spacing:  0.01em;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor:  not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--nova-primary), var(--axiom-primary));
+    color:      #000;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform:  translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 212, 255, 0.4);
+}
+
+.btn-nova {
+    background: var(--nova-primary);
+    color:      #000;
+}
+
+.btn-nova:hover:not(:disabled) {
+    background:  var(--nova-secondary);
+    box-shadow:  var(--shadow-nova);
+    transform:   translateY(-2px);
+}
+
+.btn-rex {
+    background: var(--rex-primary);
+    color:      #000;
+}
+
+.btn-rex:hover:not(:disabled) {
+    background:  var(--rex-secondary);
+    box-shadow:  var(--shadow-rex);
+    transform:   translateY(-2px);
+}
+
+.btn-axiom {
+    background: var(--axiom-primary);
+    color:      #fff;
+}
+
+.btn-axiom:hover:not(:disabled) {
+    background:  var(--axiom-secondary);
+    box-shadow:  var(--shadow-axiom);
+    transform:   translateY(-2px);
+}
+
+.btn-ghost {
+    background:   transparent;
+    color:        var(--text-secondary);
+    border:       1px solid var(--border-primary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    border-color: var(--border-glow);
+    color:        var(--text-primary);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color:      #fff;
+}
+
+.btn-sm {
+    padding:   8px 16px;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding:   16px 36px;
+    font-size: 1.1rem;
+}
+
+/* ─── Badge Component ───────────────────────── */
+.badge {
+    display:       inline-flex;
+    align-items:   center;
+    gap:           6px;
+    padding:       4px 12px;
+    border-radius: 99px;
+    font-size:     0.78rem;
+    font-weight:   600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.badge-nova {
+    background: var(--nova-glow);
+    color:      var(--nova-primary);
+    border:     1px solid rgba(0, 212, 255, 0.3);
+}
+
+.badge-rex {
+    background: var(--rex-glow);
+    color:      var(--rex-primary);
+    border:     1px solid rgba(255, 107, 53, 0.3);
+}
+
+.badge-axiom {
+    background: var(--axiom-glow);
+    color:      var(--axiom-primary);
+    border:     1px solid rgba(168, 85, 247, 0.3);
+}
+
+.badge-boss {
+    background: var(--boss-glow);
+    color:      var(--boss-primary);
+    border:     1px solid rgba(255, 215, 0, 0.3);
+}
+
+.badge-success {
+    background: rgba(0, 255, 136, 0.1);
+    color:      var(--success);
+    border:     1px solid rgba(0, 255, 136, 0.3);
+}
+
+.badge-warning {
+    background: rgba(255, 170, 0, 0.1);
+    color:      var(--warning);
+    border:     1px solid rgba(255, 170, 0, 0.3);
+}
+
+/* ─── Input Components ──────────────────────── */
+.input {
+    width:         100%;
+    background:    var(--bg-input);
+    border:        1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding:       14px 18px;
+    color:         var(--text-primary);
+    font-family:   var(--font-body);
+    font-size:     0.95rem;
+    outline:       none;
+    transition:    border-color var(--transition-fast),
+                   box-shadow var(--transition-fast);
+}
+
+.input:focus {
+    border-color: var(--nova-primary);
+    box-shadow:   0 0 0 3px var(--nova-glow);
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+textarea.input {
+    resize:     vertical;
+    min-height: 100px;
+}
+
+/* ─── Navbar ────────────────────────────────── */
+.navbar {
+    position:         sticky;
+    top:              0;
+    z-index:          100;
+    background:       rgba(10, 10, 15, 0.85);
+    backdrop-filter:  blur(20px);
+    border-bottom:    1px solid var(--border-primary);
+    padding:          16px 0;
+}
+
+.navbar-inner {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    font-size:      1.4rem;
+    font-weight:    800;
+    letter-spacing: -0.03em;
+    background:     linear-gradient(135deg, var(--nova-primary), var(--axiom-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar-links {
+    display:    flex;
+    gap:        8px;
+    list-style: none;
+}
+
+.navbar-links a {
+    padding:       8px 16px;
+    border-radius: var(--radius-sm);
+    color:         var(--text-secondary);
+    font-weight:   500;
+    font-size:     0.9rem;
+    transition:    all var(--transition-fast);
+}
+
+.navbar-links a:hover {
+    color:      var(--text-primary);
+    background: var(--bg-card);
+}
+
+/* ─── Page Header ───────────────────────────── */
+.page-header {
+    padding:    60px 0 40px;
+    text-align: center;
+}
+
+.page-header p {
+    margin-top: 12px;
+    font-size:  1.1rem;
+}
+
+/* ─── Persona Label ─────────────────────────── */
+.persona-label {
+    display:     flex;
+    align-items: center;
+    gap:         10px;
+    font-weight: 700;
+    font-size:   1rem;
+    margin-bottom: 12px;
+}
+
+.persona-avatar {
+    width:           36px;
+    height:          36px;
+    border-radius:   50%;
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    font-size:       0.85rem;
+    font-weight:     800;
+    flex-shrink:     0;
+}
+
+.nova-avatar {
+    background: var(--nova-glow-strong);
+    color:      var(--nova-primary);
+    border:     2px solid var(--nova-primary);
+}
+
+.rex-avatar {
+    background: var(--rex-glow-strong);
+    color:      var(--rex-primary);
+    border:     2px solid var(--rex-primary);
+}
+
+.axiom-avatar {
+    background: var(--axiom-glow);
+    color:      var(--axiom-primary);
+    border:     2px solid var(--axiom-primary);
+}
+
+.boss-avatar {
+    background: var(--boss-glow);
+    color:      var(--boss-primary);
+    border:     2px solid var(--boss-primary);
+}
+
+/* ─── Message Bubble ────────────────────────── */
+.message-bubble {
+    padding:       16px 20px;
+    border-radius: var(--radius-md);
+    font-size:     0.92rem;
+    line-height:   1.7;
+    margin-bottom: 12px;
+    border-left:   3px solid transparent;
+    animation:     fadeInUp 0.4s ease;
+}
+
+.message-nova {
+    background:  var(--nova-glow);
+    border-color: var(--nova-primary);
+    color:        var(--text-primary);
+}
+
+.message-rex {
+    background:  var(--rex-glow);
+    border-color: var(--rex-primary);
+    color:        var(--text-primary);
+}
+
+.message-axiom {
+    background:  var(--axiom-glow);
+    border-color: var(--axiom-primary);
+    color:        var(--text-primary);
+}
+
+.message-boss {
+    background:  var(--boss-glow);
+    border-color: var(--boss-primary);
+    color:        var(--text-primary);
+}
+
+/* ─── Loading Spinner ───────────────────────── */
+.spinner {
+    width:         32px;
+    height:        32px;
+    border:        3px solid var(--border-primary);
+    border-top:    3px solid var(--nova-primary);
+    border-radius: 50%;
+    animation:     spin 0.8s linear infinite;
+}
+
+.spinner-sm {
+    width:  18px;
+    height: 18px;
+    border-width: 2px;
+}
+
+/* ─── Typing Indicator ──────────────────────── */
+.typing-indicator {
+    display:     flex;
+    align-items: center;
+    gap:         6px;
+    padding:     12px 16px;
+    color:       var(--text-muted);
+    font-size:   0.85rem;
+}
+
+.typing-dot {
+    width:         7px;
+    height:        7px;
+    border-radius: 50%;
+    animation:     typingBounce 1.2s infinite;
+}
+
+.typing-dot:nth-child(1) { background: var(--nova-primary); animation-delay: 0s; }
+.typing-dot:nth-child(2) { background: var(--axiom-primary); animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { background: var(--rex-primary); animation-delay: 0.4s; }
+
+/* ─── Divider ───────────────────────────────── */
+.divider {
+    border: none;
+    border-top: 1px solid var(--border-primary);
+    margin: 24px 0;
+}
+
+/* ─── Toast Notification ────────────────────── */
+.toast-container {
+    position:   fixed;
+    bottom:     24px;
+    right:      24px;
+    z-index:    9999;
+    display:    flex;
+    flex-direction: column;
+    gap:        10px;
+}
+
+.toast {
+    background:    var(--bg-card);
+    border:        1px solid var(--border-glow);
+    border-radius: var(--radius-md);
+    padding:       14px 20px;
+    font-size:     0.9rem;
+    min-width:     280px;
+    box-shadow:    var(--shadow-card);
+    animation:     slideInRight 0.3s ease;
+}
+
+.toast-success { border-color: var(--success); }
+.toast-error   { border-color: var(--danger); }
+.toast-info    { border-color: var(--nova-primary); }
+
+/* ─── Empty State ───────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding:    60px 24px;
+    color:      var(--text-muted);
+}
+
+.empty-state-icon {
+    font-size:    3rem;
+    margin-bottom: 16px;
+}
+
+/* ─── Rage Meter ────────────────────────────── */
+.rage-meter {
+    display:     flex;
+    align-items: center;
+    gap:         4px;
+    font-size:   0.8rem;
+    color:       var(--text-muted);
+}
+
+.rage-pip {
+    width:         8px;
+    height:        8px;
+    border-radius: 50%;
+    background:    var(--border-primary);
+    transition:    background var(--transition-mid);
+}
+
+.rage-pip.active-nova { background: var(--nova-primary); }
+.rage-pip.active-rex  { background: var(--rex-primary); }
+
+/* ─── Animations ────────────────────────────── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%           { transform: translateY(-8px); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+}
+
+@keyframes glowPulse {
+    0%, 100% { box-shadow: var(--shadow-nova); }
+    50%      { box-shadow: 0 0 50px rgba(0, 212, 255, 0.5); }
+}
+
+/* ─── Responsive ────────────────────────────── */
+@media (max-width: 768px) {
+    .container { padding: 0 16px; }
+    .grid-2    { grid-template-columns: 1fr; }
+
+    .navbar-links {
+        display: none;
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    .btn-lg {
+        padding:   14px 24px;
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchBattle Arena</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/battle.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔</text></svg>">
+</head>
+<body>
+
+<!-- ─── Navbar ─────────────────────────────── -->
+<nav class="navbar">
+    <div class="container navbar-inner">
+        <a href="/" class="navbar-brand">⚔ ArchBattle</a>
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/history">Battle History</a></li>
+        </ul>
+        <div class="spectator-bar">
+            <div class="spectator-dot"></div>
+            <span id="spectatorCount">0</span> watching
+        </div>
+    </div>
+</nav>
+
+<!-- ─── Battle Header ──────────────────────── -->
+<div class="container" style="padding-top: 24px;">
+
+    <!-- Share Banner -->
+    <div class="share-banner">
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">
+            🔗 SHARE THIS BATTLE
+        </span>
+        <span class="share-url" id="shareUrl">Loading...</span>
+        <button class="btn btn-ghost btn-sm" onclick="copyShareLink()">Copy Link</button>
+        <a id="spectateLink" href="#" target="_blank" class="btn btn-ghost btn-sm">
+            👁 Spectate Link
+        </a>
+    </div>
+
+    <!-- Round Info Bar -->
+    <div class="round-info-bar">
+        <div>
+            <div class="round-label">Current Round</div>
+            <div class="round-number-display">
+                <span id="currentRound">0</span>
+                <span style="color:var(--text-muted); font-size:1rem;">/3</span>
+            </div>
+        </div>
+        <div id="timerDisplay" style="text-align:center;">
+            <div class="round-label">Time Remaining</div>
+            <div id="timerValue" class="round-number-display"
+                 style="font-size:2rem; color:var(--nova-primary);">
+                --:--
+            </div>
+        </div>
+        <div style="text-align:right;">
+            <div class="round-label">Battle Status</div>
+            <div id="battleStatus">
+                <span class="badge badge-warning">WAITING</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Use Case Display -->
+    <div style="text-align:center; margin-bottom:24px;">
+        <p style="color:var(--text-muted); font-size:0.85rem;
+                  text-transform:uppercase; letter-spacing:0.1em;">
+            Use Case
+        </p>
+        <h2 id="useCaseDisplay" style="font-size:1.6rem; margin-top:6px;">
+            Loading...
+        </h2>
+    </div>
+
+    <!-- ─── NOVA vs REX Layout ─────────────── -->
+    <div class="battle-layout">
+
+        <!-- NOVA Panel -->
+        <div class="battle-panel">
+            <div class="panel-header panel-nova">
+                <div>
+                    <div class="persona-label">
+                        <div class="persona-avatar nova-avatar">N</div>
+                        <span class="persona-name nova-name">NOVA</span>
+                        <span style="font-size:0.78rem; color:var(--text-muted);">
+                            Cloud Native Architect
+                        </span>
+                    </div>
+                    <div class="rage-meter" id="novaRageMeter">
+                        <span style="font-size:0.75rem; margin-right:4px;">RAGE</span>
+                    </div>
+                </div>
+                <div id="novaTyping" class="typing-indicator" style="display:none;">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <span>NOVA is thinking...</span>
+                </div>
+            </div>
+
+            <!-- NOVA Messages -->
+            <div class="message-box message-box-nova" id="novaMessages">
+                <div class="empty-state">
+                    <div class="empty-state-icon">🤖</div>
+                    <p>NOVA will argue here</p>
+                </div>
+            </div>
+
+            <!-- NOVA Diagram -->
+            <div class="diagram-box">
+                <div class="diagram-label">📊 NOVA Architecture Diagram</div>
+                <div id="novaDiagram">
+                    <p style="color:var(--text-muted); font-size:0.85rem;">
+                        Diagram will appear after Round 1
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- REX Panel -->
+        <div class="battle-panel">
+            <div class="panel-header panel-rex">
+                <div>
+                    <div class="persona-label">
+                        <div class="persona-avatar rex-avatar">R</div>
+                        <span class="persona-name rex-name">REX</span>
+                        <span style="font-size:0.78rem; color:var(--text-muted);">
+                            Pragmatic Architect
+                        </span>
+                    </div>
+                    <div class="rage-meter" id="rexRageMeter">
+                        <span style="font-size:0.75rem; margin-right:4px;">RAGE</span>
+                    </div>
+                </div>
+                <div id="rexTyping" class="typing-indicator" style="display:none;">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <span>REX is thinking...</span>
+                </div>
+            </div>
+
+            <!-- REX Messages -->
+            <div class="message-box message-box-rex" id="rexMessages">
+                <div class="empty-state">
+                    <div class="empty-state-icon">🔥</div>
+                    <p>REX will argue here</p>
+                </div>
+            </div>
+
+            <!-- REX Diagram -->
+            <div class="diagram-box">
+                <div class="diagram-label">📊 REX Architecture Diagram</div>
+                <div id="rexDiagram">
+                    <p style="color:var(--text-muted); font-size:0.85rem;">
+                        Diagram will appear after Round 1
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Battle Controls ─────────────────── -->
+    <div class="battle-controls">
+        <button class="btn btn-primary btn-lg"
+                id="nextRoundBtn" onclick="triggerNextRound()">
+            <span id="nextRoundText">⚔ Start Round 1</span>
+            <div class="spinner spinner-sm"
+                 id="nextRoundSpinner" style="display:none;"></div>
+        </button>
+        <button class="btn btn-axiom"
+                id="verdictBtn" onclick="requestVerdict()"
+                style="display:none;">
+            ⚖ Request AXIOM Verdict
+        </button>
+    </div>
+
+    <!-- ─── AXIOM + BOSS Row ─────────────────── -->
+    <div class="axiom-boss-row">
+
+        <!-- AXIOM Panel -->
+        <div class="battle-panel">
+            <div class="panel-header"
+                 style="border-color:rgba(168,85,247,0.4);
+                        background:var(--axiom-glow);">
+                <div class="persona-label" style="margin-bottom:0;">
+                    <div class="persona-avatar axiom-avatar">A</div>
+                    <span class="persona-name axiom-name">AXIOM</span>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">
+                        The Judge
+                    </span>
+                </div>
+                <div id="axiomTyping" class="typing-indicator" style="display:none;">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+            <div class="message-box message-box-axiom" id="axiomMessages">
+                <div class="empty-state">
+                    <div class="empty-state-icon">⚖</div>
+                    <p>AXIOM observes in silence</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOSS Panel -->
+        <div class="battle-panel">
+            <div class="panel-header"
+                 style="border-color:rgba(255,215,0,0.4);
+                        background:var(--boss-glow);">
+                <div class="persona-label" style="margin-bottom:0;">
+                    <div class="persona-avatar boss-avatar">B</div>
+                    <span class="persona-name boss-name">BOSS</span>
+                    <span style="font-size:0.78rem; color:var(--text-muted);">
+                        That's You
+                    </span>
+                </div>
+            </div>
+
+            <!-- BOSS Chat Box -->
+            <div class="message-box message-box-boss"
+                 id="bossMessages" style="min-height:150px; max-height:200px;">
+                <div class="empty-state">
+                    <div class="empty-state-icon">👑</div>
+                    <p>Your questions appear here</p>
+                </div>
+            </div>
+
+            <!-- BOSS Input -->
+            <div class="boss-input-area">
+                <p style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">
+                    Ask a question to:
+                </p>
+                <div class="boss-target-select">
+                    <button class="target-btn active-nova"
+                            id="targetNova" onclick="setTarget('NOVA')">
+                        🤖 NOVA
+                    </button>
+                    <button class="target-btn"
+                            id="targetRex" onclick="setTarget('REX')">
+                        🔥 REX
+                    </button>
+                </div>
+                <textarea
+                        id="bossQuestionInput"
+                        class="input"
+                        placeholder="Ask NOVA or REX anything... Why did you choose Kafka? Can this scale to 1B users?"
+                        rows="3"
+                ></textarea>
+                <button class="btn btn-ghost"
+                        id="bossAskBtn" onclick="askBossQuestion()"
+                        style="border-color:var(--boss-primary);
+                               color:var(--boss-primary);">
+                    <span id="bossAskText">👑 Ask as BOSS</span>
+                    <div class="spinner spinner-sm"
+                         id="bossSpinner" style="display:none;"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ─── Toast Container ─────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/websocket.js"></script>
+<script src="/js/timer.js"></script>
+<script src="/js/diagram.js"></script>
+<script src="/js/battle.js"></script>
+</body>
+</html>

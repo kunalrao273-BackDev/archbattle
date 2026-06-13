@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchBattle — AXIOM Verdict</title>
+    <meta name="description" content="AXIOM delivers the final verdict on this architecture battle.">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/verdict.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔</text></svg>">
+</head>
+<body>
+
+<!-- ─── Navbar ─────────────────────────────── -->
+<nav class="navbar">
+    <div class="container navbar-inner">
+        <a href="/" class="navbar-brand">⚔ ArchBattle</a>
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/history">Battle History</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container" style="padding-top:32px; padding-bottom:60px;">
+
+    <!-- ─── Winner Banner ────────────────────── -->
+    <div id="winnerBanner" class="winner-banner">
+        <div class="winner-banner-inner">
+            <div class="winner-crown">👑</div>
+            <div class="winner-label">AXIOM DECLARES</div>
+            <div class="winner-name" id="winnerName">Loading...</div>
+            <div class="winner-subtitle" id="winnerSubtitle">
+                Calculating scores...
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Score Cards ──────────────────────── -->
+    <div class="score-grid" id="scoreGrid">
+
+        <!-- NOVA Score Card -->
+        <div class="score-card score-card-nova" id="novaScoreCard">
+            <div class="score-card-header">
+                <div class="persona-label">
+                    <div class="persona-avatar nova-avatar">N</div>
+                    <span class="persona-name nova-name">NOVA</span>
+                </div>
+                <div class="total-score nova-total" id="novaTotalScore">
+                    --/40
+                </div>
+            </div>
+            <div class="score-breakdown" id="novaBreakdown">
+                <div class="score-row">
+                    <span class="score-category">Scalability</span>
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill nova-bar"
+                             id="novaScalabilityBar" style="width:0%"></div>
+                    </div>
+                    <span class="score-num"
+                          id="novaScalability">--</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-category">Cost</span>
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill nova-bar"
+                             id="novaCostBar" style="width:0%"></div>
+                    </div>
+                    <span class="score-num" id="novaCost">--</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-category">Simplicity</span>
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill nova-bar"
+                             id="novaSimplicityBar" style="width:0%"></div>
+                    </div>
+                    <span class="score-num"
+                          id="novaSimplicity">--</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-category">Correctness</span>
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill nova-bar"
+                             id="novaCorrectnessBar" style="width:0%"></div>
+                    </div>
+                    <span class="score-num"
+                          id="novaCorrectness">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- REX Score Card -->
+        <div class="score-card score-card-rex" id="rexScoreCard">
+            <div class="score-card-header">
+                <div class="persona-label">
+                    <div class="persona-avatar rex-avatar">R</div>
+                    <span class="persona-name rex-name">REX</span>
+                </div>
+                <div class="total-score rex-total" id="rexTotalScore">
+                    --/40
+                </div>
+            </div>
+            <div class="score-breakdown" id="rexBreakdown">
+                <div class="score-row">
+                    <span class="score-category">Scalability</span>
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill rex-bar"
+                             id="rexScalabilityBar" style="width:0%"></div>
+                    </div>
+                    <span class="score-num"
+                          id="rexScalability">--</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-category">Cost</span>
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill rex-bar"
+                             id="rexCostBar" style="width:0%"></div>
+                    </div>
+                    <span class="score-num" id="rexCost">--</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-category">Simplicity</span>
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill rex-bar"
+                             id="rexSimplicityBar" style="width:0%"></div>
+                    </div>
+                    <span class="score-num"
+                          id="rexSimplicity">--</span>
+                </div>
+                <div class="score-row">
+                    <span class="score-category">Correctness</span>
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill rex-bar"
+                             id="rexCorrectnessBar" style="width:0%"></div>
+                    </div>
+                    <span class="score-num"
+                          id="rexCorrectness">--</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── AXIOM Verdict Text ────────────────── -->
+    <div class="verdict-text-card">
+        <div class="persona-label" style="margin-bottom:16px;">
+            <div class="persona-avatar axiom-avatar">A</div>
+            <span class="persona-name axiom-name">AXIOM's Verdict</span>
+        </div>
+        <div id="verdictText" class="verdict-text">
+            Loading verdict...
+        </div>
+    </div>
+
+    <!-- ─── Diagrams Side by Side ────────────── -->
+    <div class="diagrams-section">
+        <h2 style="margin-bottom:24px; text-align:center;">
+            Final Architectures
+        </h2>
+        <div class="grid-2">
+            <div>
+                <div class="diagram-label" style="
+                    color:var(--nova-primary);
+                    margin-bottom:12px;
+                    font-weight:700;">
+                    NOVA's Architecture
+                </div>
+                <div class="diagram-box" id="novaDiagramVerdict">
+                    <p style="color:var(--text-muted); font-size:0.85rem;">
+                        Loading diagram...
+                    </p>
+                </div>
+            </div>
+            <div>
+                <div class="diagram-label" style="
+                    color:var(--rex-primary);
+                    margin-bottom:12px;
+                    font-weight:700;">
+                    REX's Architecture
+                </div>
+                <div class="diagram-box" id="rexDiagramVerdict">
+                    <p style="color:var(--text-muted); font-size:0.85rem;">
+                        Loading diagram...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Voting Section ───────────────────── -->
+    <div class="voting-section">
+        <h2 style="text-align:center; margin-bottom:8px;">
+            Community Vote
+        </h2>
+        <p style="text-align:center; margin-bottom:28px;">
+            Who do YOU think won this battle?
+        </p>
+
+        <div id="votingArea">
+            <div class="vote-buttons">
+                <button class="btn btn-nova btn-lg vote-btn"
+                        onclick="castVote('NOVA')">
+                    🤖 Vote NOVA
+                </button>
+                <button class="btn btn-rex btn-lg vote-btn"
+                        onclick="castVote('REX')">
+                    🔥 Vote REX
+                </button>
+            </div>
+        </div>
+
+        <div class="community-vote-bar" id="communityVoteBar"
+             style="margin-top:28px;">
+            <div class="vote-stats">
+                <span class="nova-name" style="font-weight:700;">
+                    NOVA — <span id="novaVoteCount">0</span> votes
+                </span>
+                <span class="rex-name" style="font-weight:700;">
+                    REX — <span id="rexVoteCount">0</span> votes
+                </span>
+            </div>
+            <div class="vote-track" style="height:12px; margin-top:10px;">
+                <div class="vote-fill-nova"
+                     id="communityVoteFill" style="width:50%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Share Section ────────────────────── -->
+    <div class="share-section">
+        <h3 style="text-align:center; margin-bottom:16px;">
+            Share This Battle
+        </h3>
+        <div class="share-banner">
+            <span class="share-url" id="verdictShareUrl">Loading...</span>
+            <button class="btn btn-ghost btn-sm"
+                    onclick="copyVerdictLink()">
+                Copy Link
+            </button>
+        </div>
+        <div style="text-align:center; margin-top:16px;">
+            <a href="/" class="btn btn-primary">
+                ⚔ Start New Battle
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- ─── Toast Container ─────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/diagram.js"></script>
+<script src="/js/verdict.js"></script>
+</body>
+</html>

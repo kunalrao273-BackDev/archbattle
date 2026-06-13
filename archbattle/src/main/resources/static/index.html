@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchBattle — AI Architecture Battle Arena</title>
+    <meta name="description" content="Watch two AI architects NOVA and REX battle it out over the best tech stack. You are the BOSS.">
+    <meta property="og:title" content="ArchBattle — AI Architecture Battle Arena">
+    <meta property="og:description" content="Two AI architects. One use case. Infinite arguments.">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/battle.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔</text></svg>">
+</head>
+<body>
+
+<!-- ─── Navbar ─────────────────────────────── -->
+<nav class="navbar">
+    <div class="container navbar-inner">
+        <span class="navbar-brand">⚔ ArchBattle</span>
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/history">Battle History</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ─── Hero ───────────────────────────────── -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+
+        <div class="hero-badge">
+            <span class="badge badge-nova">NOVA</span>
+            <span class="hero-vs">VS</span>
+            <span class="badge badge-rex">REX</span>
+        </div>
+
+        <h1 class="hero-title">
+            AI Architecture<br>
+            <span class="gradient-text">Battle Arena</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Two AI architects. One use case. Three brutal rounds.<br>
+            You are the <span class="boss-text">BOSS</span> — interrupt, question, and decide the winner.
+        </p>
+
+        <!-- ─── Battle Start Form ─────────────── -->
+        <div class="start-card">
+            <div class="start-card-header">
+                <span class="badge badge-boss">⚡ BOSS MODE</span>
+                <p>Enter a system to architect. The battle begins immediately.</p>
+            </div>
+
+            <div class="start-form">
+                <input
+                        type="text"
+                        id="useCaseInput"
+                        class="input input-lg"
+                        placeholder="e.g. Build WhatsApp, Design Uber, Build Netflix..."
+                        maxlength="300"
+                />
+                <div class="char-counter">
+                    <span id="charCount">0</span>/300
+                </div>
+
+                <div class="example-chips">
+                    <span class="chip-label">Try:</span>
+                    <button class="chip" onclick="setUseCase('Build WhatsApp for 100M users')">WhatsApp</button>
+                    <button class="chip" onclick="setUseCase('Design Uber ride-sharing platform')">Uber</button>
+                    <button class="chip" onclick="setUseCase('Build Netflix streaming service')">Netflix</button>
+                    <button class="chip" onclick="setUseCase('Design Amazon e-commerce platform')">Amazon</button>
+                    <button class="chip" onclick="setUseCase('Build Twitter social media platform')">Twitter</button>
+                </div>
+
+                <button class="btn btn-primary btn-lg start-btn" id="startBtn" onclick="startBattle()">
+                    <span id="startBtnText">⚔ Start Battle</span>
+                    <div class="spinner spinner-sm" id="startSpinner" style="display:none;"></div>
+                </button>
+            </div>
+
+            <div class="start-card-footer">
+                <div class="feature-pill">🤖 NOVA — Cloud Native</div>
+                <div class="feature-pill">🔥 REX — Battle Tested</div>
+                <div class="feature-pill">⚖ AXIOM — The Judge</div>
+                <div class="feature-pill">📊 Live Diagrams</div>
+            </div>
+        </div>
+
+        <!-- ─── Error Message ─────────────────── -->
+        <div id="errorMsg" class="error-msg" style="display:none;"></div>
+
+    </div>
+</section>
+
+<!-- ─── How It Works ───────────────────────── -->
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>You Enter a Use Case</h3>
+                <p>Tell the arena what system needs to be built. The more specific, the more brutal the debate.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>NOVA vs REX Propose</h3>
+                <p>NOVA goes cloud-native with Kafka and Kubernetes. REX keeps it pragmatic with PostgreSQL and REST.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Three Rounds of War</h3>
+                <p>Each round the architects attack each other's choices. Rage levels increase every round.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <h3>BOSS Interrupts</h3>
+                <p>You are the BOSS. Ask anything mid-battle. Force either architect to justify their decisions.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">05</div>
+                <h3>AXIOM Judges</h3>
+                <p>The cold, precise judge scores both architects on scalability, cost, simplicity, and correctness.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">06</div>
+                <h3>Share the Battle</h3>
+                <p>Every battle gets a public link. Share it. Let others spectate live or replay it later.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── Recent Battles ──────────────────────── -->
+<section class="recent-battles">
+    <div class="container">
+        <div class="flex-between">
+            <h2 class="section-title">Recent Battles</h2>
+            <a href="/history" class="btn btn-ghost btn-sm">View All →</a>
+        </div>
+        <div id="recentBattlesList" class="battles-grid">
+            <div class="flex-center" style="padding: 40px; grid-column: 1/-1;">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── Toast Container ─────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

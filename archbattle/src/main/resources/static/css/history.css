@@ -1,0 +1,215 @@
+/* ─────────────────────────────────────────────
+   ARCHBATTLE — History Page Styles
+───────────────────────────────────────────── */
+
+/* ─── Filter Bar ────────────────────────────── */
+.filter-bar {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    flex-wrap:       wrap;
+    gap:             16px;
+    margin-bottom:   28px;
+}
+
+.filter-tabs {
+    display: flex;
+    gap:     8px;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    padding:       8px 18px;
+    border-radius: 99px;
+    border:        1px solid var(--border-primary);
+    background:    var(--bg-card);
+    color:         var(--text-secondary);
+    font-family:   var(--font-body);
+    font-size:     0.85rem;
+    font-weight:   600;
+    cursor:        pointer;
+    transition:    all var(--transition-fast);
+}
+
+.filter-tab:hover {
+    border-color: var(--border-glow);
+    color:        var(--text-primary);
+}
+
+.filter-tab.active {
+    background:   var(--bg-card-hover);
+    border-color: var(--border-glow);
+    color:        var(--text-primary);
+}
+
+.filter-tab.nova-tab.active {
+    border-color: var(--nova-primary);
+    color:        var(--nova-primary);
+    background:   var(--nova-glow);
+}
+
+.filter-tab.rex-tab.active {
+    border-color: var(--rex-primary);
+    color:        var(--rex-primary);
+    background:   var(--rex-glow);
+}
+
+/* ─── Stats Bar ─────────────────────────────── */
+.stats-bar {
+    display:       grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:           16px;
+    margin-bottom: 32px;
+}
+
+.stat-item {
+    background:    var(--bg-card);
+    border:        1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding:       20px;
+    text-align:    center;
+}
+
+.stat-value {
+    font-size:   2rem;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color:       var(--text-primary);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size:  0.78rem;
+    color:      var(--text-muted);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.nova-stat { color: var(--nova-primary); }
+.rex-stat  { color: var(--rex-primary); }
+
+/* ─── Battle Card Extended ──────────────────── */
+.battles-grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap:                   20px;
+    margin-bottom:         60px;
+}
+
+.battle-card {
+    background:      var(--bg-card);
+    border:          1px solid var(--border-primary);
+    border-radius:   var(--radius-lg);
+    padding:         24px;
+    cursor:          pointer;
+    transition:      all var(--transition-mid);
+    text-decoration: none;
+    display:         block;
+    color:           inherit;
+}
+
+.battle-card:hover {
+    border-color: var(--border-glow);
+    transform:    translateY(-3px);
+    box-shadow:   var(--shadow-card);
+}
+
+.battle-card-title {
+    font-size:     1rem;
+    font-weight:   600;
+    color:         var(--text-primary);
+    margin-bottom: 12px;
+    line-height:   1.4;
+}
+
+.battle-card-scores {
+    display:   grid;
+    grid-template-columns: 1fr 1fr;
+    gap:       8px;
+    margin:    12px 0;
+}
+
+.score-pill {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    padding:         8px 12px;
+    border-radius:   var(--radius-sm);
+    font-size:       0.82rem;
+}
+
+.score-pill-nova {
+    background: var(--nova-glow);
+    border:     1px solid rgba(0, 212, 255, 0.2);
+}
+
+.score-pill-rex {
+    background: var(--rex-glow);
+    border:     1px solid rgba(255, 107, 53, 0.2);
+}
+
+.score-name {
+    font-weight: 700;
+    font-size:   0.78rem;
+}
+
+.score-nova { color: var(--nova-primary); }
+.score-rex  { color: var(--rex-primary); }
+
+.score-value {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size:   1rem;
+}
+
+.battle-card-footer {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    margin-top:      14px;
+    padding-top:     14px;
+    border-top:      1px solid var(--border-primary);
+    font-size:       0.8rem;
+    color:           var(--text-muted);
+}
+
+.vote-bar {
+    display:       flex;
+    gap:           6px;
+    align-items:   center;
+    margin-top:    10px;
+    margin-bottom: 4px;
+}
+
+.vote-track {
+    flex:          1;
+    height:        6px;
+    border-radius: 3px;
+    background:    var(--border-primary);
+    overflow:      hidden;
+}
+
+.vote-fill-nova {
+    height:        100%;
+    border-radius: 3px;
+    background:    linear-gradient(90deg, var(--nova-primary), var(--axiom-primary));
+    transition:    width 0.5s ease;
+}
+
+.vote-labels {
+    display:         flex;
+    justify-content: space-between;
+    font-size:       0.75rem;
+    color:           var(--text-muted);
+}
+
+/* ─── Responsive ────────────────────────────── */
+@media (max-width: 768px) {
+    .stats-bar  { grid-template-columns: repeat(2, 1fr); }
+    .filter-bar { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+}
