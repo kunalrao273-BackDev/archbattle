@@ -33,7 +33,7 @@ build/
 .vscode/
 
 # Never push secrets to GitHub
-application-dev.properties
-application-prod.properties
+# application-dev.properties
+# application-prod.properties
 
 src/main/resources/application.properties
